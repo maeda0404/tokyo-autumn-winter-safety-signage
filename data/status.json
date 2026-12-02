@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02 23:46",
+  "updated": "2026-12-03 00:01",
   "sourceStatus": "一部取得失敗：感染症情報",
   "influenza": {
     "level": "流行中",
@@ -40,16 +40,16 @@
       "windActive": false,
       "dryActive": false,
       "activeNames": [],
-      "reportDateTime": "2026-12-02T23:40:00+09:00",
-      "sourceFile": "20261202144058_0_VPWS50_010000.xml",
+      "reportDateTime": "2026-12-02T23:50:00+09:00",
+      "sourceFile": "20261202145051_0_VPWS50_010000.xml",
       "sourceType": "VPWS50",
       "emptyStatusAccepted": true,
       "resultLocked": true
     },
     "cold": {
-      "targetDate": "2026-12-03",
+      "targetDate": "2026-12-04",
       "minimumTemperature": 9.0,
-      "source": "shortForecast00"
+      "source": "weeklyTempsMin"
     }
   }
 }
