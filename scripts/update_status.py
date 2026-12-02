@@ -111,10 +111,10 @@ def fetch_bytes(url, retries=3):
             ) as response:
                 raw = response.read()
 
-                if raw[:2] == b"\x1f\x8b":
-                    return gzip.decompress(raw)
+            if raw[:2] == b"\x1f\x8b":
+                return gzip.decompress(raw)
 
-                return raw
+            return raw
 
         except Exception as error:
             last_error = error
@@ -482,10 +482,8 @@ def get_overnight_minimum_temperature():
                     temperatures,
                 ):
                     try:
-                        forecast_time = (
-                            parse_jma_datetime(
-                                time_text
-                            )
+                        forecast_time = parse_jma_datetime(
+                            time_text
                         )
 
                         temperature = float(
@@ -617,14 +615,17 @@ def determine_flu_level(value):
 def find_flu_excel_url(top_html):
     """東京都公式ページから患者報告数ExcelのURLを取得する。"""
 
+    # hrefの引用符、hrefの値、リンク表示内容を取得する。
     links = re.findall(
-        r'<a\b[^"\']+["\'][^>]*>'
+        r'<a\b[^>]*\bhref\s*=\s*(["\'])(.*?)\1[^>]*>'
         r'([\s\S]*?)</a>',
         top_html,
         flags=re.IGNORECASE,
     )
 
-    for href, label_html in links:
+    candidates = []
+
+    for _, href, label_html in links:
         url = urljoin(
             FLU_TOP_URL,
             unescape(href),
@@ -637,8 +638,11 @@ def find_flu_excel_url(top_html):
         lower_url = url.lower()
 
         is_excel = (
-            ".xlsx" in lower_url
-            or ".xls" in lower_url
+            re.search(
+                r"\.xlsx?(?:$|[?#])",
+                lower_url,
+            )
+            is not None
         )
 
         is_report_file = (
@@ -647,11 +651,45 @@ def find_flu_excel_url(top_html):
         )
 
         if is_excel and is_report_file:
-            return url
+            candidates.append(url)
 
-    raise ValueError(
-        "東京都公式ページから患者報告数ExcelのURLを取得できません"
+    # 同じURLが複数掲載されている場合は重複を除去。
+    candidates = list(
+        dict.fromkeys(candidates)
     )
+
+    if not candidates:
+        raise ValueError(
+            "東京都公式ページから患者報告数ExcelのURLを取得できません"
+        )
+
+    # hasseidokoを含むURLを優先し、
+    # 年度ディレクトリを含むURLも優先する。
+    candidates.sort(
+        key=lambda candidate_url: (
+            "hasseidoko" in candidate_url.lower(),
+            re.search(
+                r"/20\d{2}/",
+                candidate_url,
+            )
+            is not None,
+        ),
+        reverse=True,
+    )
+
+    print(
+        "患者報告数Excel候補:",
+        candidates,
+    )
+
+    selected_url = candidates[0]
+
+    print(
+        "選択した患者報告数Excel:",
+        selected_url,
+    )
+
+    return selected_url
 
 
 def normalize(value):
