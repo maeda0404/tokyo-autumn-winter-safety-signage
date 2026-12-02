@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03 06:16",
+  "updated": "2026-12-03 06:31",
   "sourceStatus": "一部取得失敗：感染症情報",
   "influenza": {
     "level": "流行中",
@@ -17,7 +17,7 @@
   },
   "weather": {
     "wind": {
-      "active": false,
+      "active": true,
       "normalText": "情報なし",
       "alertText": "強風注意",
       "note": "飛散・揚重確認"
@@ -37,11 +37,13 @@
   },
   "debug": {
     "warning": {
-      "windActive": false,
+      "windActive": true,
       "dryActive": false,
-      "activeNames": [],
-      "reportDateTime": "2026-12-03T06:10:00+09:00",
-      "sourceFile": "20261202211101_0_VPWS50_010000.xml",
+      "activeNames": [
+        "強風注意報"
+      ],
+      "reportDateTime": "2026-12-03T06:20:00+09:00",
+      "sourceFile": "20261202212052_0_VPWS50_010000.xml",
       "sourceType": "VPWS50",
       "emptyStatusAccepted": true,
       "resultLocked": true
