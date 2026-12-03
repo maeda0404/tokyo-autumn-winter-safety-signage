@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-03 08:46",
-  "sourceStatus": "一部取得失敗：感染症情報",
+  "updated": "2026-12-03 09:01",
+  "sourceStatus": "正常",
   "influenza": {
     "level": "流行中",
-    "week": "第46週",
-    "period": "11月10日～11月16日",
-    "perSentinel": 7.72,
+    "week": "第47週",
+    "period": "11月17日～11月23日",
+    "perSentinel": 9.24,
     "previousPerSentinel": 7.72,
-    "difference": 0.0,
-    "reportedCases": 3234,
-    "sentinelCount": 419,
+    "difference": 1.52,
+    "reportedCases": 3862,
+    "sentinelCount": 418,
     "trend": "東京都公式週報",
     "provisional": true,
-    "dataStatus": "取得失敗・前回値を維持",
+    "dataStatus": "取得成功",
     "sourceUrl": "https://idsc.tmiph.metro.tokyo.lg.jp/assets/diseases/flu/2026/2026hasseidoko.xlsx"
   },
   "weather": {
@@ -42,8 +42,8 @@
       "activeNames": [
         "強風注意報"
       ],
-      "reportDateTime": "2026-12-03T08:40:00+09:00",
-      "sourceFile": "20261202234052_0_VPWS50_010000.xml",
+      "reportDateTime": "2026-12-03T08:50:00+09:00",
+      "sourceFile": "20261202235055_0_VPWS50_010000.xml",
       "sourceType": "VPWS50",
       "emptyStatusAccepted": true,
       "resultLocked": true
