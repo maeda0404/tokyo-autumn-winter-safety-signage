@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07 04:31",
+  "updated": "2026-12-07 04:46",
   "sourceStatus": "正常",
   "influenza": {
     "level": "流行中",
@@ -32,7 +32,7 @@
       "active": false,
       "normalText": "情報なし",
       "alertText": "低温・凍結注意",
-      "note": "今夜～明朝 10℃"
+      "note": "今夜～明朝 11℃"
     }
   },
   "debug": {
@@ -40,16 +40,16 @@
       "windActive": false,
       "dryActive": false,
       "activeNames": [],
-      "reportDateTime": "2026-12-07T04:20:00+09:00",
-      "sourceFile": "20261206192103_0_VPWS50_010000.xml",
+      "reportDateTime": "2026-12-07T04:40:00+09:00",
+      "sourceFile": "20261206194058_0_VPWS50_010000.xml",
       "sourceType": "VPWS50",
       "emptyStatusAccepted": true,
       "resultLocked": true
     },
     "cold": {
       "targetDate": "2026-12-08",
-      "minimumTemperature": 10.0,
-      "source": "weeklyTempsMin"
+      "minimumTemperature": 11.0,
+      "source": "shortForecast00"
     }
   }
 }
