@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-24 16:16",
+  "updated": "2026-12-24 16:31",
   "sourceStatus": "正常",
   "influenza": {
     "level": "注意報レベル",
     "week": "第51週",
     "period": "12月15日～12月21日",
     "perSentinel": 15.47,
-    "previousPerSentinel": 16.39,
-    "difference": -0.92,
+    "previousPerSentinel": 15.47,
+    "difference": 0.0,
     "reportedCases": 6484,
     "sentinelCount": 419,
     "trend": "東京都公式週報",
@@ -40,8 +40,8 @@
       "windActive": false,
       "dryActive": false,
       "activeNames": [],
-      "reportDateTime": "2026-12-24T16:10:00+09:00",
-      "sourceFile": "20261224071100_0_VPWS50_010000.xml",
+      "reportDateTime": "2026-12-24T16:20:00+09:00",
+      "sourceFile": "20261224072056_0_VPWS50_010000.xml",
       "sourceType": "VPWS50",
       "emptyStatusAccepted": true,
       "resultLocked": true
