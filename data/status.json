@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24 19:32",
+  "updated": "2026-12-24 19:46",
   "sourceStatus": "正常",
   "influenza": {
     "level": "注意報レベル",
@@ -40,8 +40,8 @@
       "windActive": false,
       "dryActive": false,
       "activeNames": [],
-      "reportDateTime": "2026-12-24T19:30:00+09:00",
-      "sourceFile": "20261224103057_0_VPWS50_010000.xml",
+      "reportDateTime": "2026-12-24T19:40:00+09:00",
+      "sourceFile": "20261224104055_0_VPWS50_010000.xml",
       "sourceType": "VPWS50",
       "emptyStatusAccepted": true,
       "resultLocked": true
